@@ -1,0 +1,174 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+(crust)\
+[ 󰻀](bg:crust fg:text)\
+$username$hostname\
+[](bg:inactive fg:crust)\
+$directory\
+[](fg:inactive bg:deepblue)\
+$git_branch\
+$git_status\
+[](fg:deepblue bg:ultraviolet)\
+$c\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+[](fg:ultraviolet bg:lavender)\
+$docker_context\
+[](fg:lavender bg:active)\
+$time\
+[ ](fg:active)\
+$line_break$character"""
+
+palette = 'catppuccin_mocha'
+
+[palettes.gruvbox_dark]
+color_bg3 = '#665c54'
+
+[palettes.catppuccin_mocha]
+red = "#f38ba8"
+text = "#cdd6f4"
+base = "#1e1e2e"
+mantle = "#181825"
+active = "#6872bb" 
+inactive = "#6b5e82"
+ultraviolet = "#564787"
+other = "#D1B3C4" 
+deepblue = "#434371"
+violet = "#493657"
+lavender = "#b4befe"
+crust = "#11111b"
+
+[os]
+disabled = false
+style = "bg:crust fg:text"
+
+[os.symbols]
+Windows = "󰍲"
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = ""
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+Arch = "󰣇"
+Artix = "󰣇"
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+
+[username]
+show_always = true
+style_user = "bg:crust fg:text"
+style_root = "bg:crust fg:text"
+format = '[ $user@]($style)'
+
+
+[hostname]
+ssh_only = false
+disabled = false
+trim_at = '.companyname.com'
+style = "bg:crust fg:text"
+format = '[$hostname ]($style)'
+
+[directory]
+style = "fg:text bg:inactive"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
+
+[git_branch]
+symbol = ""
+style = "bg:inactive"
+format = '[[ $symbol $branch ](fg:text bg:deepblue)]($style)'
+
+[git_status]
+style = "bg:active"
+format = '[[($all_status$ahead_behind )](fg:text bg:other)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:active"
+format = '[[ $symbol( $version) ](fg:text bg:ultraviolet)]($style)'
+
+[c]
+symbol = " "
+style = "bg:active"
+format = '[[ $symbol( $version) ](fg:text bg:ultraviolet)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:active"
+format = '[[ $symbol( $version) ](fg:text bg:ultraviolet)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:active"
+format = '[[ $symbol( $version) ](fg:text bg:ultraviolet)]($style)'
+
+[php]
+symbol = ""
+style = "bg:active"
+format = '[[ $symbol( $version) ](fg:text bg:ultraviolet)]($style)'
+
+[java]
+symbol = " "
+style = "bg:active"
+format = '[[ $symbol( $version) ](fg:text bg:ultraviolet)]($style)'
+
+[kotlin]
+symbol = ""
+style = "bg:active"
+format = '[[ $symbol( $version) ](fg:text bg:ultraviolet)]($style)'
+
+[haskell]
+symbol = ""
+style = "bg:active"
+format = '[[ $symbol( $version) ](fg:text bg:ultraviolet)]($style)'
+
+[python]
+symbol = ""
+style = "bg:active"
+format = '[[ $symbol( $version) ](fg:text bg:ultraviolet)]($style)'
+
+[docker_context]
+symbol = ""
+style = "bg:mantle"
+format = '[[ $symbol( $context) ](fg:#83a598 bg:lavender)]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+
+format = '[[  $time ](fg:text bg:active)]($style)'
+
+[line_break]
+disabled = false
+
+[character]
+disabled = false
+success_symbol = '[](bold fg:other)'
+error_symbol = '[](bold fg:red)'
+vimcmd_symbol = '[](bold fg:creen)'
+vimcmd_replace_one_symbol = '[](bold fg:purple)'
+vimcmd_replace_symbol = '[](bold fg:purple)'
